@@ -158,15 +158,17 @@ function route(){let[h,sub]=(location.hash.replace(/^#\/?/,'')||document.body.da
  $('#app').innerHTML=cur?product(cur):n?article(n):(V[h]||V[''])();
  const act=cur?'katalog':n?'novosti':h;
  document.title=(cur?cur.f:n?n[1]:{'':'Железобетонные трубы, лотки и камеры',katalog:'Каталог','o-nas':'О компании',objects:'Объекты',proekt:'Проектировщикам',novosti:'Новости',kontakty:'Контакты'}[h]||'Железобетонные изделия')+' | САПА СУ';
- $('#nav').innerHTML=[['katalog','Каталог'],['objects','Объекты'],['proekt','Проектировщикам'],['o-nas','О компании'],['novosti','Новости'],['kontakty','Контакты']].map(([k,t])=>`<a href="${({objects:'o-nas.html#/objects',novosti:'o-nas.html#/novosti'})[k]||k+'.html'}"${act===k?' class="on" aria-current="page"':''}>${t}</a>`).join('');
- $('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
+ $('#nav').innerHTML=[['katalog','Каталог'],['objects','Объекты'],['proekt','Проектировщикам'],['o-nas','О компании'],['novosti','Новости'],['kontakty','Контакты']].map(([k,t])=>`<a href="${({objects:'o-nas.html#/objects',novosti:'o-nas.html#/novosti'})[k]||k+'.html'}"${act===k?' class="on" aria-current="page"':''}>${t}</a>`).join('')+'<div class="mfoot"><p>Отдел продаж</p><a class="num" href="tel:+77010350957">+7 (701) 035-09-57</a><a href="https://wa.me/77010350957" target="_blank" rel="noopener">Написать в WhatsApp</a></div>';
+ menu(false);
  if($('#pr')){$('#pr').oninput=$('#dp').onchange=calc;calc()}
  if($('#q'))$('#q').oninput=e=>{const q=norm(e.target.value);const r=q.length<2?[]:MARKS.filter(m=>norm(m[0]).includes(q)||norm(m[1]).includes(q));
   $('#hits').innerHTML=q.length<2?'':`<div class="hits">${r.slice(0,8).map(m=>`<a href="katalog.html#/p/${m[2]}"><b>${m[0]}</b><span>${m[1]}</span></a>`).join('')}${r.length?r.length>8?`<p>Ещё ${r.length-8}. Уточните марку.</p>`:'':'<p>Такой марки нет. Проверьте запись, например «ЛВБ 20.34.16».</p>'}</div>`};
  if($('#f'))$('#f').onsubmit=e=>{e.preventDefault();const f=e.target;wa(`Заявка с сайта\nИмя: ${f.n.value}\nТелефон: ${f.t.value}\n${f.m.value}`)};
- const t=h==='katalog'&&sub&&document.getElementById(sub);t?t.scrollIntoView():scrollTo(0,0)}
+ const t=(h==='katalog'||sub==='ask')&&sub&&document.getElementById(sub);t?t.scrollIntoView():scrollTo(0,0);
+ animate()}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t){if(e.target.closest('#zoom'))$('#zoom').close();return}const d=t.dataset;
- if(t.id==='burger')t.setAttribute('aria-expanded',$('#nav').classList.toggle('open'));
+ if(t.id==='burger')menu(!$('#nav').classList.contains('open'));
+ if(t.id==='cta')$('#ask')?$('#ask').scrollIntoView({behavior:calm()?'auto':'smooth'}):location.href='kontakty.html#/kontakty/ask';
  if(t.id==='cartBtn')openCart();
  if(d.add){add(rows[+d.add]);t.textContent='Добавлено'}
  if(d.item){add(d.item);t.textContent='Добавлено'}
@@ -179,5 +181,26 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t){
  if('close' in d)$('#dlg').close();
  if('send' in d)wa('Здравствуйте! Прошу рассчитать:\n'+cart.map(c=>`• ${c.n}: ${c.q} шт.`).join('\n')+($('#addr').value?'\nОбъект: '+$('#addr').value:''))});
 document.addEventListener('change',e=>{if(e.target.dataset.q){cart[+e.target.dataset.q].q=Math.max(1,+e.target.value||1);save()}});
+/* ---------- Меню и анимации ---------- */
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function menu(open){const n=$('#nav'),b=$('#burger');
+ if(open)document.documentElement.style.setProperty('--hh',$('.top').getBoundingClientRect().bottom+'px');
+ n.classList.toggle('open',open);b.setAttribute('aria-expanded',open);b.querySelector('span').textContent=open?'Закрыть':'Меню';
+ document.documentElement.classList.toggle('lock',open)}
+$('#nav').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('#burger').focus()}});
+matchMedia('(min-width:1101px)').addEventListener('change',()=>menu(false));
+const onScroll=()=>{const top=$('.top'),max=document.documentElement.scrollHeight-innerHeight;
+ top.classList.toggle('small',scrollY>60);top.style.setProperty('--p',max>0?scrollY/max:0)};
+addEventListener('scroll',onScroll,{passive:true});
+let io;
+function count(el){const m=el.textContent.match(/^(\d+)(.*)$/);if(!m)return;const to=+m[1],from=to>1900?to-40:0;let t0;
+ const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(from+(to-from)*(1-(1-k)**3))+m[2];if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function animate(){onScroll();if(calm()||!window.IntersectionObserver)return;io?.disconnect();
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('in');
+  e.target.addEventListener('animationend',a=>{if(a.target===e.target)e.target.classList.remove('rv','in')})}),{rootMargin:'0px 0px -6% 0px'});
+ document.querySelectorAll('#app :is(.head,.sec h3,.cat,.good,.nw,.ob,.tl li,.team>div,.docs a,.cont>div,.plant h2,.plant dl div,.mosaic img,.logos img,.strip,.ask h2,.ask .lists,.form,.prod>*,.props div,.tbl)').forEach(el=>{
+  if(el.parentElement.closest('.rv'))return;el.classList.add('rv');el.style.setProperty('--d',[...el.parentElement.children].indexOf(el)%4*90+'ms');io.observe(el)});
+ document.querySelectorAll('.stats dt').forEach(count)}
 addEventListener('hashchange',route);
 route();save();

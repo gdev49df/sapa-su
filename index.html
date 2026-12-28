@@ -4,24 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>САПА СУ: железобетонные трубы и лотки (концепт сайта)</title>
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;700;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Железобетонные трубы, водоотводные лотки и смотровые камеры ТОО «Сапа Су». Размеры, коды КазНИИСА, документы, заявка на расчёт.">
+<title>САПА СУ: железобетонные трубы, лотки и камеры</title>
+<link rel="icon" href="https://sapa-su.kz/storage/app/media/fav.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="note">Концепт нового сайта для обсуждения. Действующий сайт компании: sapa-su.kz</div>
-<header><div class="w">
-<a class="logo" href="#/"><img alt="Сапа Су" id="logo"></a>
-<nav id="nav"></nav>
-<a class="btn" href="tel:+77010350957">+7 (701) 035-09-57</a>
+<header class="top"><div class="w">
+<a class="logo" href="#/"><img alt="Сапа Су, на главную" id="logo"></a>
+<button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Меню</button>
+<nav id="nav" aria-label="Разделы"></nav>
+<a class="phone" href="tel:+77010350957">+7 (701) 035-09-57</a>
 </div></header>
 <main id="app"></main>
-<footer><div class="w two">
-<div>ТОО «САПА СУ». Железобетонные изделия для инженерной и транспортной инфраструктуры Казахстана.<br><br>Сайт компании разработан в рамках грантового финансирования коммерциализации РННТД за счёт средств ГУ «Комитет науки Министерства науки и высшего образования Республики Казахстан».</div>
-<div><a href="https://wa.me/77010350957">WhatsApp</a><br><a href="mailto:sapa-su@mail.ru">sapa-su@mail.ru</a><br><a href="https://www.instagram.com/sapasu_kz">Instagram</a><br><a href="https://t.me/sapasu_bot">Telegram-бот</a><br><br>Разработано gDev</div>
+<footer><div class="w">
+<div class="fgrid">
+<div><p class="fname">ТОО «САПА СУ»</p><p>Железобетонные изделия для инженерной и транспортной инфраструктуры Казахстана.</p></div>
+<div><h2>Продукция</h2><a href="#/katalog/trays">Водоотводные лотки</a><a href="#/katalog/pipes">Железобетонные трубы</a><a href="#/katalog/chambers">Смотровые камеры</a></div>
+<div><h2>Компания</h2><a href="#/o-nas">О компании</a><a href="#/objects">Объекты</a><a href="#/proekt">Проектировщикам</a><a href="#/novosti">Новости</a></div>
+<div><h2>Связаться</h2><a href="tel:+77010350957">+7 (701) 035-09-57</a><a href="mailto:sapa-su@mail.ru">sapa-su@mail.ru</a><a href="https://wa.me/77010350957" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/sapasu_bot" target="_blank" rel="noopener">Telegram-бот</a><a href="https://www.instagram.com/sapasu_kz" target="_blank" rel="noopener">Instagram</a></div>
+</div>
+<div class="fend"><p>Сайт компании разработан в рамках грантового финансирования коммерциализации РННТД за счёт средств ГУ «Комитет науки Министерства науки и высшего образования Республики Казахстан».</p><p>Разработано gDev</p></div>
 </div></footer>
 <button class="btn" id="cartBtn" hidden></button>
-<dialog id="dlg"></dialog>
+<dialog id="dlg" aria-label="Ваша заявка"></dialog>
+<dialog id="zoom" aria-label="Просмотр изображения"></dialog>
 <script src="script.js"></script>
 </body>
 </html>

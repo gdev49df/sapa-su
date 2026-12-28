@@ -33,20 +33,10 @@ nav a.on{color:var(--blue);box-shadow:0 2px 0 var(--blue)}
 .btn.sand:hover{background:#f0c67c}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 
-/* первый экран: разрез земли */
+/* первый экран */
 .hero{background:var(--sky)}
-.hero-top{display:grid;grid-template-columns:1.45fr 1fr;gap:50px;align-items:end;padding-top:46px;padding-bottom:26px}
+.hero-top{display:grid;grid-template-columns:1.45fr 1fr;gap:50px;align-items:end;padding-top:56px;padding-bottom:56px}
 .hero-top p{font-size:18px;margin-bottom:20px;color:#33424f}
-.scene{display:block;width:100%;height:430px}
-.scene a{cursor:pointer}
-.scene a text{text-decoration:underline;text-underline-offset:4px}
-.pick{background:#fff;border-radius:6px;box-shadow:0 14px 40px #17222e2b;margin-top:-46px;position:relative;padding:24px 28px;display:grid;grid-template-columns:1.25fr 1.5fr auto;gap:36px;align-items:center}
-.pick label{font-weight:600;display:block;margin-bottom:8px}
-.pick input{width:100%;accent-color:var(--blue);height:28px;cursor:pointer}
-.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
-.spec{display:grid;grid-template-columns:repeat(4,auto);gap:18px;justify-content:space-between}
-.spec dt{font-size:14px;color:var(--mute)}
-.spec dd{font:600 22px Geologica,sans-serif;white-space:nowrap}
 
 /* секции */
 .sec{padding:84px 0}
@@ -192,15 +182,11 @@ footer a{display:block;color:#c3ccd6;text-decoration:none;padding:4px 0}footer a
  .top .w{flex-wrap:wrap;gap:14px}.burger{display:block}.phone{font-size:15px}
  nav{display:none;order:9;width:100%;flex-direction:column;gap:0;padding-bottom:14px}nav.open{display:flex}
  nav a{padding:11px 0;border-top:1px solid var(--line);box-shadow:none!important}
- .pick{grid-template-columns:1fr 1fr}.pick>.row{grid-column:1/-1}
 }
 @media(max-width:860px){
  .w{padding:0 18px}.sec,.plant{padding:56px 0}
  .hero-top,.fam,.plant .w,.ask .w,.pair,.prod{grid-template-columns:1fr;gap:28px}
- .hero-top{padding-top:30px;gap:16px}
- .scene{height:370px}
- .pick{grid-template-columns:1fr;gap:20px;padding:20px;margin-top:-30px}
- .spec{grid-template-columns:1fr 1fr;justify-content:stretch}
+ .hero-top{padding-top:30px;padding-bottom:36px;gap:16px}
  .objs{grid-template-columns:1fr 1fr;grid-auto-rows:200px}.ob.big{grid-row:span 1}.ob.big div{font-size:17px}
  .tl,.cont{grid-template-columns:1fr}.team{grid-template-columns:1fr 1fr}
  .docs{columns:1}.fgrid{grid-template-columns:1fr 1fr}.fgrid>:first-child{grid-column:1/-1}.fend{flex-direction:column;gap:14px}

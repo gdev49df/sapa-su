@@ -104,9 +104,7 @@ const ask=(p)=>`<section class="sec ask" id="ask"><div class="w"><div><h2>Что
 
 /* ---------- Страницы ---------- */
 const V={
-'':()=>`<section class="hero"><div class="w hero-top"><h1>Трубы и лотки, которые служат городу десятилетиями</h1><div><p>Производим железобетонные изделия для канализации, водоотведения и дорог. Завод работает в Казахстане с 2015 года.</p><div class="row"><a class="btn" href="#/katalog">Открыть каталог</a><a class="btn alt" href="${YT}" target="_blank" rel="noopener">Видео о продукции</a></div></div></div>
-<svg class="scene" id="sv" role="group" aria-label="Разрез земли: лоток у дороги, труба в траншее рядом с человеком и смотровая камера"></svg></section>
-<div class="w"><div class="pick"><div><label for="rg">Внутренний диаметр трубы</label><input type="range" id="rg" min="0" max="16" value="9"><div class="ends"><span>300 мм</span><span>3000 мм</span></div></div><dl class="spec" id="sp"></dl><div class="row"><button class="btn" id="addPipe">Добавить в заявку</button></div></div></div>
+'':()=>`<section class="hero"><div class="w hero-top"><h1>Трубы и лотки, которые служат городу десятилетиями</h1><div><p>Производим железобетонные изделия для канализации, водоотведения и дорог. Завод работает в Казахстане с 2015 года.</p><div class="row"><a class="btn" href="#/katalog">Открыть каталог</a><a class="btn alt" href="${YT}" target="_blank" rel="noopener">Видео о продукции</a></div></div></div></section>
 ${sec('Продукция',FAM.map(fam).join(''),{a:'<a href="#/katalog">Каталог и поиск по марке</a>'})}
 <section class="plant"><div class="w"><div><h2>Первый в Казахстане завод безнапорных раструбных труб</h2><dl><div><dt>Немецкое оборудование</dt><dd>Вибропрессование жёсткой бетонной смеси. Партнёры: LIEBHERR, Probst, Apilion, TOP WERK.</dd></div><div><dt>Своя лаборатория</dt><dd>Отбираем пробы сырья и проверяем готовые изделия на соответствие стандартам.</dd></div><div><dt>ISO 9001-2016</dt><dd>Производство построено и работает по международному стандарту.</dd></div><div><dt>Казахстанское содержание</dt><dd>Сертификат получаем каждый год. С ним покупатели участвуют в тендерах.</dd></div></dl><p style="margin-top:22px"><a href="#/o-nas">О компании и руководстве</a></p></div><div class="mosaic">${im(M+'control/22.png','Склад готовых труб на заводе')}${im(M+'about/history/2.png','Сотрудник завода')}${im(M+'about/history/4.png','Бетонный узел')}${im(M+'about/history/5.png','Рабочее место оператора')}</div></div></section>
 ${sec('Объекты',`<div class="objs">${O.slice(0,4).map(obj).join('')}</div>`,{p:'Трубы «Сапа Су» лежат под стратегически важными объектами страны.',a:'<a href="#/objects">Все объекты</a>'})}
@@ -143,26 +141,6 @@ ${p.tr||p.gr||p.sz?`<div id="sizes">${sec('Размеры и коды',`<div id=
 ${sec('Из этой же группы',`<div class="goods">${P.filter(x=>x.g===p.g&&x!==p).map(good).join('')}</div>`)}${ask(p)}`;
 const article=x=>page(x[1],x[0])+sec('',`<div class="text">${x[3].map(t=>`<p>${t}</p>`).join('')}</div><div class="shots">${x[2].map(s=>`<button data-zoom="${U+s}" aria-label="Увеличить фото">${im(U+s)}</button>`).join('')}</div><p style="margin-top:34px"><a href="#/novosti">Все новости</a></p>`);
 
-/* ---------- Разрез земли на первом экране ---------- */
-const STONES=Array.from({length:70},(_,i)=>[(i*0.6180339)%1,(i*0.7548776)%1,2+i%4]);
-function scene(){const el=$('#sv');if(!el)return;
- const i=+$('#rg').value,W=el.clientWidth||1200,H=el.clientHeight||440,small=W<800,g=small?26:34,bot=H-96,k=(bot-g-26)/3600;
- const R=OUT[i]*k/2,r=D[i]*k/2,man=1750*k,maxR=1800*k,xp=small?W-maxR-16:W*.52,xm=small?30:xp-maxR-50,tl=small?4:xm-44,tr=small?W-4:xp+maxR+34,cy=bot-R;
- el.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const tx=W*.14,tw=1240*k,th=960*k,cx=W*.86,cw=250*.9,ct=g+70,ch=bot-ct;
- const lab=(x,y,t,h)=>`<a href="${h}"><text x="${x}" y="${y}" fill="#fff" font-size="17" font-weight="500" text-anchor="middle">${t}</text></a>`;
- el.innerHTML=`<rect y="${g}" width="${W}" height="${H}" fill="#8b6338"/><rect y="${g}" width="${W}" height="46" fill="#a27a49"/><rect y="${g+(H-g)*.62}" width="${W}" height="${H}" fill="#775330"/>
- ${STONES.map(s=>`<ellipse cx="${s[0]*W}" cy="${g+56+s[1]*(H-g-60)}" rx="${s[2]*1.6}" ry="${s[2]}" fill="#fff" opacity=".13"/>`).join('')}
- <rect y="${g-9}" width="${W}" height="16" fill="#3b444d"/>
- <path d="M${tl} ${g-10}H${tr}L${tr-10} ${bot}H${tl+10}Z" fill="#dde8f0"/><path d="M${tl} ${g-10}H${tr}L${tr-10} ${bot}H${tl+10}Z" fill="#fff" opacity=".45"/><rect x="${tl+2}" y="${bot}" width="${tr-tl-4}" height="12" fill="#e3b566"/>
- <g transform="translate(${xm},${bot-man})"><circle cy="${man*.07}" r="${man*.075}" fill="#e3b566"/><path d="M${-man*.1} ${man*.07}h${man*.2}a${man*.1} ${man*.1} 0 0 0 ${-man*.2} 0z" fill="#d9772b"/><rect x="${-man*.13}" y="${man*.17}" width="${man*.26}" height="${man*.38}" rx="${man*.06}" fill="#1c4797"/><rect x="${-man*.11}" y="${man*.5}" width="${man*.095}" height="${man*.5}" fill="#17222e"/><rect x="${man*.015}" y="${man*.5}" width="${man*.095}" height="${man*.5}" fill="#17222e"/></g>
- <circle cx="${xp}" cy="${cy}" r="${R}" fill="#7f888f"/><circle cx="${xp}" cy="${cy}" r="${R-1.5}" fill="#a9b0b5"/><circle cx="${xp}" cy="${cy}" r="${r}" fill="#4b555e"/><path d="M${xp-r*.954} ${cy+r*.3}A${r} ${r} 0 0 0 ${xp+r*.954} ${cy+r*.3}Z" fill="#3a93bd"/>
- ${lab((tl+tr)/2,bot+36,`Труба ТС, внутри ${D[i]} мм`,'#/p/ts')}
- ${small?'':`<path d="M${tx-tw/2} ${g-9}h${tw}v${th}h${-tw}z" fill="#c9cdd0"/><path d="M${tx-tw*.4} ${g+7}h${tw*.8}v${th*.2}a${tw*.4} ${tw*.4} 0 0 1 ${-tw*.8} 0z" fill="#4b555e"/><path d="M${tx-tw*.4} ${g+7+th*.2}h${tw*.8}a${tw*.4} ${tw*.4} 0 0 1 ${-tw*.8} 0z" fill="#3a93bd"/><rect x="${tx-tw/2}" y="${g-11}" width="${tw}" height="13" fill="#8d969c"/>${lab(tx,g+th+26,'Водоотводный лоток','#/katalog/trays')}
- <rect x="${cx-36}" y="${g-9}" width="72" height="${ct-g+12}" fill="#b9bfc3"/><rect x="${cx-24}" y="${g-3}" width="48" height="${ct-g+6}" fill="#4b555e"/><rect x="${cx-30}" y="${g-13}" width="60" height="8" fill="#17222e"/><rect x="${cx-cw/2}" y="${ct}" width="${cw}" height="${ch}" fill="#c9cdd0"/><rect x="${cx-cw/2}" y="${ct+ch*.46}" width="${cw}" height="3" fill="#98a0a6"/><circle cx="${cx}" cy="${ct+ch*.55}" r="${ch*.33}" fill="#4b555e"/><path d="M${cx-ch*.3149} ${ct+ch*.649}a${ch*.33} ${ch*.33} 0 0 0 ${ch*.6298} 0z" fill="#3a93bd"/>${lab(cx,bot+36,'Смотровая камера','#/katalog/chambers')}`}`;
- $('#sp').innerHTML=[['Марка',`ТС ${D[i]/10}`],['Снаружи',OUT[i]+' мм'],['Стенка',WALL[i]+' мм'],['Вес',WT[i]+' т']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
- $('#rg').setAttribute('aria-valuetext',D[i]+' мм');$('#addPipe').textContent='Добавить в заявку'}
-
 /* ---------- Заявка ---------- */
 let cart=[];try{cart=JSON.parse(localStorage.getItem('sapa')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem('sapa',JSON.stringify(cart))}catch(e){}const b=$('#cartBtn');b.hidden=!cart.length;b.textContent=`Заявка: ${cart.length}`};
@@ -180,7 +158,6 @@ function route(){let[h,sub]=location.hash.replace(/^#\/?/,'').split('/');
  document.title=(cur?cur.f:n?n[1]:{'':'Железобетонные трубы, лотки и камеры',katalog:'Каталог','o-nas':'О компании',objects:'Объекты',proekt:'Проектировщикам',novosti:'Новости',kontakty:'Контакты'}[h]||'Железобетонные изделия')+' | САПА СУ';
  $('#nav').innerHTML=[['katalog','Каталог'],['objects','Объекты'],['proekt','Проектировщикам'],['o-nas','О компании'],['novosti','Новости'],['kontakty','Контакты']].map(([k,t])=>`<a href="#/${k}"${act===k?' class="on" aria-current="page"':''}>${t}</a>`).join('');
  $('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
- if($('#rg')){$('#rg').oninput=scene;scene()}
  if($('#pr')){$('#pr').oninput=$('#dp').onchange=calc;calc()}
  if($('#q'))$('#q').oninput=e=>{const q=norm(e.target.value);const r=q.length<2?[]:MARKS.filter(m=>norm(m[0]).includes(q)||norm(m[1]).includes(q));
   $('#hits').innerHTML=q.length<2?'':`<div class="hits">${r.slice(0,8).map(m=>`<a href="#/p/${m[2]}"><b>${m[0]}</b><span>${m[1]}</span></a>`).join('')}${r.length?r.length>8?`<p>Ещё ${r.length-8}. Уточните марку.</p>`:'':'<p>Такой марки нет. Проверьте запись, например «ЛВБ 20.34.16».</p>'}</div>`};
@@ -189,7 +166,6 @@ function route(){let[h,sub]=location.hash.replace(/^#\/?/,'').split('/');
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t){if(e.target.closest('#zoom'))$('#zoom').close();return}const d=t.dataset;
  if(t.id==='burger')t.setAttribute('aria-expanded',$('#nav').classList.toggle('open'));
  if(t.id==='cartBtn')openCart();
- if(t.id==='addPipe'){add(`Труба ТС ${D[$('#rg').value]/10}.25 (группа по проекту)`);t.textContent='Добавлено'}
  if(d.add){add(rows[+d.add]);t.textContent='Добавлено'}
  if(d.item){add(d.item);t.textContent='Добавлено'}
  if(d.go)document.getElementById(d.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
@@ -201,5 +177,5 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t){
  if('close' in d)$('#dlg').close();
  if('send' in d)wa('Здравствуйте! Прошу рассчитать:\n'+cart.map(c=>`• ${c.n}: ${c.q} шт.`).join('\n')+($('#addr').value?'\nОбъект: '+$('#addr').value:''))});
 document.addEventListener('change',e=>{if(e.target.dataset.q){cart[+e.target.dataset.q].q=Math.max(1,+e.target.value||1);save()}});
-addEventListener('hashchange',route);addEventListener('resize',scene);
+addEventListener('hashchange',route);
 route();save();

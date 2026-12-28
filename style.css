@@ -227,7 +227,6 @@ footer a{display:block;color:#c3ccd6;text-decoration:none;padding:4px 0}footer a
  #cartBtn{bottom:calc(84px + env(safe-area-inset-bottom));right:14px}
  footer{padding-bottom:110px}
  .hero{min-height:560px}.hero .w{padding-bottom:34px}
- .stats dl{gap:14px;padding-top:20px;padding-bottom:20px}.stats dt{font-size:25px}.stats dd{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 

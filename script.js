@@ -202,5 +202,8 @@ function animate(){onScroll();if(calm()||!window.IntersectionObserver)return;io?
  document.querySelectorAll('#app :is(.head,.sec h3,.cat,.good,.nw,.ob,.tl li,.team>div,.docs a,.cont>div,.plant h2,.plant dl div,.mosaic img,.logos img,.strip,.ask h2,.ask .lists,.form,.prod>*,.props div,.tbl)').forEach(el=>{
   if(el.parentElement.closest('.rv'))return;el.classList.add('rv');el.style.setProperty('--d',[...el.parentElement.children].indexOf(el)%4*90+'ms');io.observe(el)});
  document.querySelectorAll('.stats dt').forEach(count)}
+// iPhone игнорирует user-scalable=no, поэтому жест двумя пальцами гасим сами
+['gesturestart','gesturechange'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 addEventListener('hashchange',route);
 route();save();

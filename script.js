@@ -1,7 +1,7 @@
 const S='https://sapa-su.kz',M=S+'/storage/app/media/',C=M+'catalogV2/',U=S+'/storage/app/uploads/public/';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-$('#logo').src=M+'logo_blue.svg';
+$('#logo').src=S+'/themes/demo/assets/images/header/logo.svg';
 
 /* ---------- Типоразмеры ---------- */
 const D=[300,400,500,600,800,1000,1200,1400,1600,1800,2000,2200,2400,2500,2600,2800,3000];
@@ -96,7 +96,7 @@ const sec=(h,c,o={})=>`<section class="sec ${o.c||''}"><div class="w">${h?`<div 
 const page=(h,p,x='')=>`<section class="page"><div class="w"><h1>${h}</h1>${p?`<p>${p}</p>`:''}${x}</div></section>`;
 const obj=o=>`<div class="ob ${o[3]}">${im(M+o[0],o[2])}<div><small>${o[1]} год</small>${o[2]}</div></div>`;
 const strip=(a,t)=>`<div class="strip" tabindex="0" aria-label="${t}">${a.map(f=>`<button data-zoom="${M+f}" aria-label="Увеличить: ${t}">${im(M+f)}</button>`).join('')}</div>`;
-const logos=a=>`<div class="logos">${a.map(([f,n])=>im(M+'home/partners/new/'+f+'.png',n)).join('')}</div>`;
+const logos=a=>`<div class="logos">${a.map(([f,n])=>im(M+(f.endsWith('.svg')?f:'home/partners/new/'+f+'.png'),n)).join('')}</div>`;
 const nw=(x,i)=>`<a class="nw" href="#/n/${i}"><div class="ph">${im(U+x[2][0])}</div><time>${x[0]}</time><h3>${x[1]}</h3></a>`;
 const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const ask=(p)=>`<section class="sec ask" id="ask"><div class="w"><div><h2>Что указать, чтобы получить расчёт</h2><p style="margin-top:12px;max-width:52ch">Если маркировки ещё нет, пришлите спецификацию, ведомость объёмов или план участка. Подберём изделия по ним.</p><div class="lists">${p?`<div><h3>${p.n}</h3>${ul(askOf(p))}</div>`:`<div><h3>Для лотков</h3>${ul(TRAYASK)}</div><div><h3>Для труб</h3>${ul(PIPEASK)}</div>`}</div></div>
@@ -113,7 +113,7 @@ ${sec('Объекты',`<div class="objs">${O.slice(0,4).map(obj).join('')}</div
 ${ask()}
 ${sec('Награды',strip(AW,'награды и сертификаты'),{p:'«Лучший товар Казахстана», государственная премия «Іскер», «Лидер отрасли 2020».'})}
 ${sec('Нам пишут клиенты',strip(LET,'благодарственные письма'),{c:'stone'})}
-${sec('',`<div class="pair"><div><h3>Партнёры</h3>${logos([['liebher-97470cd9','Liebherr'],['probst-ec0f9ca7','Probst'],['logo_topwerk-group-51aeaf2f','Top Werk Group'],['ds-c4ee1ae8','DS Dichtungstechnik'],['Apilion-75c3c141','Apilion'],['AFINITAS_100dpi_trans-1bfa5a1f','Afinitas'],['otec-62f9e7e8','Партнёр компании']])}</div><div><h3>Клиенты</h3>${logos(['expo-bf8b998d','lrt-3727b51a','nurai-c31377e2','logo-1-243de6ff','logo-1-1-c54b188b','logo-2-5e793584'].map(f=>[f,'Логотип клиента']))}</div></div>`)}
+${sec('',`<div class="pair"><div><h3>Партнёры</h3>${logos([['liebher-97470cd9','Liebherr'],['probst-ec0f9ca7','Probst'],['logo_topwerk-group-51aeaf2f','Top Werk Group'],['ds-c4ee1ae8','DS Dichtungstechnik'],['Apilion-75c3c141','Apilion'],['AFINITAS_100dpi_trans-1bfa5a1f','Afinitas'],['otec-62f9e7e8','Партнёр компании'],['logo_blue.svg','Azertexnolayn']])}</div><div><h3>Клиенты</h3>${logos(['expo-bf8b998d','lrt-3727b51a','nurai-c31377e2','logo-1-243de6ff','logo-1-1-c54b188b','logo-2-5e793584'].map(f=>[f,'Логотип клиента']))}</div></div>`)}
 ${sec('Новости',`<div class="news">${N.slice(0,3).map(nw).join('')}</div>`,{c:'stone',a:'<a href="#/novosti">Все новости</a>'})}`,
 katalog:()=>page('Каталог','Лотки, трубы и камеры с размерами, весом и кодами КазНИИСА.',`<div class="find"><label for="q">Найти по марке или коду</label><input id="q" type="search" placeholder="Например, ТС 100 или 244-603-0116" autocomplete="off"><div id="hits"></div></div>`)+sec('',FAM.map(fam).join(''))
 +sec('ЛВБ или ЛВБу',`<div class="tbl"><table><thead><tr><th></th><th>ЛВБ</th><th>ЛВБу</th></tr></thead><tbody><tr><td>Класс нагрузки</td><td>A15–E600</td><td>A15–F900</td></tr><tr><td>Верхний элемент</td><td>Бетонная решётка или крышка</td><td>Чугунная решётка</td></tr><tr><td>Сечение, мм</td><td>200–1000</td><td>200–1000</td></tr><tr><td>С вертикальным выпуском</td><td>ЛВБВ</td><td>ЛВБуВ</td></tr></tbody></table></div>`,{c:'stone',p:'Класс нагрузки задаёт проект. Максимум серии не означает, что его выдержит любая комплектация: проверяйте конкретную марку и решётку.'})+ask(),

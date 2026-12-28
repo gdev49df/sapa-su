@@ -35,7 +35,7 @@ nav a.on{color:var(--blue);box-shadow:0 2px 0 var(--blue)}
 
 /* первый экран */
 .hero{position:relative;display:flex;align-items:flex-end;min-height:min(640px,78vh);background:var(--deep);color:#fff;overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0d172240,#0d1722e6 80%)}
 .hero .w{position:relative;z-index:1;width:100%;padding-top:90px;padding-bottom:56px}
 .hero h1{max-width:17ch}

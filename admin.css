@@ -1,0 +1,32 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 16px/1.5 system-ui,sans-serif;background:#f2f5f9;color:#17222e;padding-bottom:110px}
+header{display:flex;justify-content:space-between;gap:16px;background:#0b1730;color:#fff;padding:16px 20px}
+header a{color:#fff}
+main{max-width:880px;margin:0 auto;padding:20px 14px}
+h2{font-size:20px;margin-bottom:8px}
+.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 0 0 1px #d5dbe0}
+.card p{color:#53606c;margin-bottom:10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1;min-width:200px}
+input,textarea,select{font:inherit;width:100%;padding:10px 12px;border:1px solid #a9b4be;border-radius:8px;background:#fff;color:inherit}
+textarea{resize:vertical;min-height:46px}
+button{font:600 15px/1.2 system-ui,sans-serif;border:0;border-radius:999px;background:#1c4797;color:#fff;padding:12px 20px;cursor:pointer}
+button.ghost{background:#e6edf8;color:#1c4797}
+button.del{background:#fdeaea;color:#a11d1d}
+button:disabled{opacity:.5;cursor:default}
+label{display:block;font-size:13px;font-weight:600;color:#53606c;margin-top:10px}
+.check{display:flex;gap:8px;align-items:center;font-weight:400}.check input{width:auto}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+nav button{flex:none;background:#fff;color:#17222e;box-shadow:0 0 0 1px #d5dbe0 inset}
+nav button[aria-pressed=true]{background:#1c4797;color:#fff}
+.langs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+details>summary{cursor:pointer;font-weight:600;list-style-position:outside;margin-left:18px}
+.photos{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.photos figure{position:relative}
+.photos img{width:110px;height:80px;object-fit:cover;border-radius:8px;background:#e6e9ee;display:block}
+.photos button{position:absolute;top:3px;right:3px;padding:3px 8px;font-size:13px}
+.tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.savebar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;background:#fff;border-top:1px solid #d5dbe0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));flex-wrap:wrap;justify-content:flex-end}
+.savebar span{margin-right:auto;font-size:14px;color:#53606c}
+:focus-visible{outline:3px solid #e3b566;outline-offset:2px}
+input,textarea{font-weight:400}

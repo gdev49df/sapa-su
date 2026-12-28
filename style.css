@@ -325,3 +325,13 @@ footer .gmap a.btn{padding:13px 8px;white-space:nowrap;text-align:center}
 html,body{overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
 html{touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .tbl,.strip{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+/* языки */
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;background:#eef2f8;flex:none}
+.lang button{border:0;background:none;cursor:pointer;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:600;color:var(--mute);line-height:1.2}
+.lang button[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 1px 4px #0b17302e}
+@media(max-width:1100px){.lang{margin-left:auto}.burger{margin-left:0}}
+@media(max-width:1100px){.phone{display:none}}
+.phone{display:none}
+@media(min-width:1101px) and (max-width:1500px){nav{gap:0}nav>a{padding:8px 9px;font-size:15px}.cta{padding:10px 14px;font-size:14px}.top .w{gap:14px}}
+@media(max-width:420px){.top .w{gap:8px}.logo{width:80px}.logo img{height:34px}.burger{padding:10px 14px}.burger span{display:none}.lang button{padding:6px 8px}}
+@media(min-width:1101px) and (max-width:1340px){.cta{display:none}nav>a{padding:8px 7px}}

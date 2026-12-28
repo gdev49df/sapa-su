@@ -49,7 +49,6 @@ nav a.on{color:var(--blue);box-shadow:0 2px 0 var(--blue)}
 .stats div+div{padding-left:24px;border-left:1px solid #ffffff26}
 .stats dt{font:600 clamp(28px,3.4vw,46px)/1.15 Geologica,sans-serif;white-space:nowrap}
 .stats dd{color:#c5d3ec;font-size:15px;line-height:1.4;margin-top:4px}
-.bar{display:none}
 
 /* направления */
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -215,7 +214,7 @@ footer a{display:block;color:#c3ccd6;text-decoration:none;padding:4px 0}footer a
  .mfoot a{display:block;color:#fff;text-decoration:none}
  .mfoot .num{font:600 24px Geologica,sans-serif;margin:2px 0 14px}
  .mfoot a+a:last-child{text-align:center;background:#178a50;border-radius:999px;padding:13px;font-weight:600}
- .lock,.lock body{overflow:hidden}.lock .bar,.lock #cartBtn{display:none}
+ .lock,.lock body{overflow:hidden}.lock #cartBtn{display:none}
 }
 @media(max-width:860px){
  .w{padding:0 18px}.sec,.plant{padding:56px 0}
@@ -231,13 +230,8 @@ footer a{display:block;color:#c3ccd6;text-decoration:none;padding:4px 0}footer a
  .props div{grid-template-columns:1fr;gap:2px}
 }
 @media(max-width:860px){
- .bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;padding:6px;border-radius:999px;background:#fffffff0;backdrop-filter:blur(14px);box-shadow:0 10px 30px -8px #0b173066,0 0 0 1px #0b173012}
- .bar a{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;background:#e9eff9;color:var(--blue)}
- .bar a+a{background:#178a50;color:#fff}
- .bar a:active{transform:scale(.97)}
- .bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
- #cartBtn{bottom:calc(84px + env(safe-area-inset-bottom));right:14px}
- footer{padding-bottom:110px}
+ #cartBtn{bottom:calc(16px + env(safe-area-inset-bottom));right:14px}
+ footer{padding-bottom:70px}
  .hero{min-height:560px}.hero .w{padding-bottom:34px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

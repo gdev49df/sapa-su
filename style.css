@@ -34,9 +34,19 @@ nav a.on{color:var(--blue);box-shadow:0 2px 0 var(--blue)}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 
 /* первый экран */
-.hero{background:var(--sky)}
-.hero-top{display:grid;grid-template-columns:1.45fr 1fr;gap:50px;align-items:end;padding-top:56px;padding-bottom:56px}
-.hero-top p{font-size:18px;margin-bottom:20px;color:#33424f}
+.hero{position:relative;display:flex;align-items:flex-end;min-height:min(640px,78vh);background:var(--deep);color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0d172240,#0d1722e6 80%)}
+.hero .w{position:relative;z-index:1;width:100%;padding-top:90px;padding-bottom:56px}
+.hero h1{max-width:17ch}
+.hero p{font-size:18px;max-width:52ch;margin:18px 0 24px;color:#e5ebf2}
+.hero .btn.alt{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.hero .btn.alt:hover{background:#fff;color:var(--ink)}
+.stats{background:var(--deep);color:#fff}
+.stats dl{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-top:28px;padding-bottom:28px}
+.stats dt{font:600 clamp(28px,3.4vw,44px) Geologica,sans-serif;white-space:nowrap}
+.stats dd{color:#cfdaee;font-size:15px;line-height:1.4}
+.bar{display:none}
 
 /* секции */
 .sec{padding:84px 0}
@@ -185,8 +195,7 @@ footer a{display:block;color:#c3ccd6;text-decoration:none;padding:4px 0}footer a
 }
 @media(max-width:860px){
  .w{padding:0 18px}.sec,.plant{padding:56px 0}
- .hero-top,.fam,.plant .w,.ask .w,.pair,.prod{grid-template-columns:1fr;gap:28px}
- .hero-top{padding-top:30px;padding-bottom:36px;gap:16px}
+ .fam,.plant .w,.ask .w,.pair,.prod{grid-template-columns:1fr;gap:28px}
  .objs{grid-template-columns:1fr 1fr;grid-auto-rows:200px}.ob.big{grid-row:span 1}.ob.big div{font-size:17px}
  .tl,.cont{grid-template-columns:1fr}.team{grid-template-columns:1fr 1fr}
  .docs{columns:1}.fgrid{grid-template-columns:1fr 1fr}.fgrid>:first-child{grid-column:1/-1}.fend{flex-direction:column;gap:14px}
@@ -196,5 +205,14 @@ footer a{display:block;color:#c3ccd6;text-decoration:none;padding:4px 0}footer a
  .phone{display:none}.goods{grid-template-columns:1fr 1fr;gap:22px 12px}.good .ph{padding:12px}.good h3{font-size:16px}
  .objs{grid-template-columns:1fr}.ob.big,.ob.wide{grid-column:auto}.ask .lists{grid-template-columns:1fr}
  .props div{grid-template-columns:1fr;gap:2px}
+}
+@media(max-width:860px){
+ .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+ .bar a{text-align:center;padding:12px;border-radius:4px;font-weight:600;text-decoration:none;background:var(--blue);color:#fff}
+ .bar a+a{background:#146c43}
+ #cartBtn{bottom:calc(84px + env(safe-area-inset-bottom));right:14px}
+ footer{padding-bottom:110px}
+ .hero{min-height:560px}.hero .w{padding-bottom:34px}
+ .stats dl{gap:14px;padding-top:20px;padding-bottom:20px}.stats dt{font-size:25px}.stats dd{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

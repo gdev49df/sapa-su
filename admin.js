@@ -40,7 +40,15 @@ const views={
  ...C.objects.map((o,i)=>card(h('details',{open:o.title[0]==='Новый объект'},h('summary',{textContent:`${o.year} · ${o.title[0]}`}),
   tri('Название',o.title,2),field('Год',o.year,v=>o.year=v),h('div',{className:'photos'},...(o.img?[thumb(o.img)]:[])),picker(o.img?'Заменить фото':'Добавить фото',p=>o.img=p),tools(C.objects,i))))],
 'Таблицы':()=>tables(),
-'Тексты':()=>texts()};
+'Тексты':()=>texts(),
+'Пароль':()=>passTab()};
+const passBox=$('#setpass');passBox.remove();passBox.hidden=false;
+let viaPass=false;
+function passTab(){
+ if(!token)return[card(h('h2',{textContent:'Поменять пароль'}),h('p',{textContent:'Сначала войдите: по паролю или по ключу GitHub.'}))];
+ passBox.querySelector('h2').textContent=auth?'Поменять пароль':'Задать пароль';
+ passBox.querySelector('#oldbox').hidden=!(auth&&viaPass);
+ return[passBox]}
 const TNAMES={lvb:'Лоток ЛВБ',lvbu:'Лоток ЛВБу',ts:'Труба ТС',futer:'Труба с футеровкой ТС Пх',rkt:'Труба РКТ'};
 let prod='lvb',ti=0;
 function tables(){
@@ -84,11 +92,12 @@ async function derive(pass,salt,iter){const base=await crypto.subtle.importKey('
 let auth=null;
 fetch('auth.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(a=>{auth=a;$('#bypass').hidden=!a;$('#bykey').open=!a}).catch(()=>{$('#bykey').open=true});
 async function connect(tok){
+ viaPass=!!tok&&tok!==$('#token').value;
  token=(tok||$('#token').value).trim();if(!token)return;
  try{const f=await api('content.js');sha=f.sha;
   if(!dirty){const fresh=JSON.parse(unb64(f.content).replace(/^window\.CONTENT=/,'').replace(/;\s*$/,''));Object.assign(C,fresh);C.text??={};render()}
   try{sessionStorage.setItem('sapa-token',token);if($('#remember').checked)localStorage.setItem('sapa-token',token);else localStorage.removeItem('sapa-token')}catch(e){}
-  $('#who').textContent='Вход выполнен. Изменения можно сохранять.';$('#token').value='';$('#pass').value='';$('#setpass').hidden=false;
+  $('#who').textContent='Вход выполнен. Изменения можно сохранять.';$('#token').value='';$('#pass').value='';render();
  }catch(e){token='';$('#who').textContent=e.message}}
 $('#connect').onclick=()=>connect();
 $('#enter').onclick=async()=>{
@@ -98,17 +107,20 @@ $('#enter').onclick=async()=>{
   await connect(new TextDecoder().decode(t))}
  catch(e){$('#who').textContent='Неверный пароль.'}};
 $('#pass').onkeydown=e=>{if(e.key==='Enter')$('#enter').click()};
-$('#makepass').onclick=async()=>{
+passBox.querySelector('#makepass').onclick=async()=>{
  const a=$('#new1').value,b=$('#new2').value,out=t=>$('#passinfo').textContent=t;
  if(a.length<12)return out('Пароль должен быть не короче 12 символов.');
  if(a!==b)return out('Пароли не совпадают.');
+ if(auth&&viaPass){out('Проверяю текущий пароль…');
+  try{await crypto.subtle.decrypt({name:'AES-GCM',iv:from64(auth.iv)},await derive($('#old').value,from64(auth.salt),auth.iter),from64(auth.data))}
+  catch(e){return out('Текущий пароль неверный.')}}
  try{out('Сохраняю…');
   const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
   const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},await derive(a,salt,ITER),enc.encode(token));
   const file={iter:ITER,salt:to64(salt),iv:to64(iv),data:to64(data)};
   let old;try{old=(await api('auth.json')).sha}catch(e){}
   await api('auth.json',{method:'PUT',body:JSON.stringify({message:'Админка: вход по паролю',branch:BRANCH,sha:old,content:b64(JSON.stringify(file))})});
-  auth=file;$('#new1').value=$('#new2').value='';out('Готово. Через 1–2 минуты можно входить по этому паролю.')}
+  auth=file;viaPass=true;$('#old').value=$('#new1').value=$('#new2').value='';render();out('Готово. Через 1–2 минуты входите по новому паролю.')}
  catch(e){out(e.message)}};
 
 $('#save').onclick=async()=>{
@@ -119,4 +131,4 @@ $('#save').onclick=async()=>{
  catch(e){status(e.message)}b.disabled=false};
 $('#download').onclick=()=>{const a=h('a',{href:URL.createObjectURL(new Blob([fileText()],{type:'text/javascript'})),download:'content.js'});a.click()};
 render();
-try{const t=localStorage.getItem('sapa-token');$('#remember').checked=!!t;const s=t||sessionStorage.getItem('sapa-token');if(s){$('#token').value=s;connect()}}catch(e){}
+try{const t=localStorage.getItem('sapa-token');$('#remember').checked=!!t;const s=t||sessionStorage.getItem('sapa-token');if(s){connect(s)}}catch(e){}

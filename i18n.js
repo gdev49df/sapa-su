@@ -345,6 +345,14 @@ const DICT={
 "gDev әзірлеген",
 "Developed by gDev"
 ],
+"Концепт разработан gDev": [
+"Тұжырымдаманы gDev әзірлеген",
+"Concept developed by gDev"
+],
+"Портфолио — gdev.uk": [
+"Портфолио — gdev.uk",
+"Portfolio — gdev.uk"
+],
 "Сапа Су, на главную": [
 "Сапа Су, басты бетке",
 "Sapa Su, home page"

@@ -165,11 +165,19 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t){
 document.addEventListener('change',e=>{if(e.target.dataset.q){cart[+e.target.dataset.q].q=Math.max(1,+e.target.value||1);save()}});
 /* ---------- Меню и анимации ---------- */
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hh=()=>document.documentElement.style.setProperty('--hh',Math.round($('.top').getBoundingClientRect().bottom)+'px');
 function menu(open){const n=$('#nav'),b=$('#burger');
- if(open)document.documentElement.style.setProperty('--hh',$('.top').getBoundingClientRect().bottom+'px');
+ if(open){hh();n.scrollTop=0}
  n.classList.toggle('open',open);b.setAttribute('aria-expanded',open);b.querySelector('span').textContent=open?'Закрыть':'Меню';
  document.documentElement.classList.toggle('lock',open)}
-$('#nav').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+const opened=()=>$('#nav').classList.contains('open');
+// при переходе на другую страницу меню не закрываем, чтобы старая страница не мелькала
+$('#nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.pathname===location.pathname)menu(false)});
+addEventListener('pageshow',e=>{if(e.persisted)menu(false)});
+['resize','scroll'].forEach(t=>addEventListener(t,()=>{if(opened())hh()},{passive:true}));
+// страница под открытым меню не листается; само меню листается, если не помещается
+['touchmove','wheel'].forEach(t=>document.addEventListener(t,e=>{if(!opened())return;const n=$('#nav');
+ if(!n.contains(e.target)||n.scrollHeight<=n.clientHeight)e.preventDefault()},{passive:false}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('#burger').focus()}});
 matchMedia('(min-width:1101px)').addEventListener('change',()=>menu(false));
 const onScroll=()=>{const top=$('.top'),max=document.documentElement.scrollHeight-innerHeight;

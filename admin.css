@@ -30,3 +30,5 @@ details>summary{cursor:pointer;font-weight:600;list-style-position:outside;margi
 .savebar span{margin-right:auto;font-size:14px;color:#53606c}
 :focus-visible{outline:3px solid #e3b566;outline-offset:2px}
 input,textarea{font-weight:400}
+.grid{overflow-x:auto}.grid table{border-collapse:collapse}.grid th{font-size:12px;text-align:left;color:#53606c;padding:4px}.grid td{padding:2px}.grid input{min-width:86px;padding:7px 8px}.grid td:first-child input{min-width:170px}.grid button{padding:6px 11px}
+#bykey{margin-top:10px}details>summary{margin-bottom:8px}

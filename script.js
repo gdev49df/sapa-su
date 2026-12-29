@@ -4,19 +4,6 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 $('#logo').src=S+'/themes/demo/assets/images/header/logo.svg';
 
 /* ---------- Типоразмеры ---------- */
-const D=[300,400,500,600,800,1000,1200,1400,1600,1800,2000,2200,2400,2500,2600,2800,3000];
-const OUT=[410,520,630,740,970,1210,1430,1660,1880,2120,2340,2640,2880,3000,3120,3360,3600];
-const WALL=[55,60,65,70,85,105,115,130,140,160,170,220,240,250,260,280,300];
-const VOL=['0,16','0,22','0,29','0,39','0,64','0,98','1,23','1,57','1,97','2,37','2,78','4,55','6,5','7,06','6,396','7,458','8,56'];
-const WT=['0,47','0,66','0,84','1,12','1,8','2,8','3,5','4,5','5,2','6,44','7,8','10','12','12,9','15,35','17,9','20,55'];
-const tsCode=(g,i)=>'241-702-'+String((g-3)*100+901+i+(i>1?1:0)).padStart(4,'0');
-const pxCode=(g,i)=>'241-702-'+((g-3)*100+1300+(i<4?14+i:i-3));
-const LT={200:[16,21,26,31,36,41,46],300:[26,31,36,41,46,51,56,61,66],400:[31,36,41,46,51,56,61],500:[36,41,46,51,56,61,66,71],1000:[61,66,71,76,81,86,91,96]};
-const LS={200:[34,'340/345',116],300:[44,'440/445',123],400:[56,'550/555',135],500:[67,'670/675',142],1000:[124,'1240/1245',0]};
-const trayRows=(n,off,s)=>s==1000&&n==='ЛВБВ'?[]:LT[s].map((h,i)=>[`${n} ${s/10}.${LS[s][0]}.${h}`,LS[s][2]?'244-603-0'+(LS[s][2]+off+i):'по запросу',s,LS[s][1],h*10]);
-const pipeRow=(m,c,i)=>[m,c,D[i],OUT[i],WALL[i],VOL[i],WT[i]];
-const pipeRows=(p,g)=>p.id==='rkt'?D.slice(0,10).map((d,i)=>pipeRow(`РКТ ${d/100} Н (У)-25`,'241-702-'+String(301+i).padStart(4,'0'),i))
- :D.map((d,i)=>p.id==='ts'?pipeRow(`ТС ${d/10}.25-${g}`,tsCode(g,i),i):pipeRow(`ТС ${d/10}.25-${g} Пх`,pxCode(g,i),i));
 
 /* ---------- Каталог ---------- */
 const FAM=[
@@ -66,10 +53,9 @@ const P=[
  c:[['Корпус','армированный бетон высокой прочности'],['Внутри','перегородки и водосливные отверстия'],['Размеры','по пропускной способности и диаметрам труб'],['Стоки','бытовые и производственные']]}];
 const by=id=>P.find(p=>p.id===id);
 const askOf=p=>p.g==='trays'?TRAYASK:p.g==='pipes'?PIPEASK:CHASK;
+const TB=(window.CONTENT||{}).tables||{};
 const MARKS=[];
-P.forEach(p=>{if(p.tr)p.tr.forEach(([n,o])=>Object.keys(LT).forEach(s=>trayRows(n,o,s).forEach(r=>MARKS.push([r[0],r[1],p.id]))));
- if(p.gr)[3,4,5].forEach(g=>pipeRows(p,g).forEach(r=>MARKS.push([r[0],r[1],p.id])));
- if(p.sz)pipeRows(p).forEach(r=>MARKS.push([r[0],r[1],p.id]))});
+P.forEach(p=>(TB[p.id]||[]).forEach(t=>t.rows.forEach(r=>MARKS.push([r[0],r[1],p.id]))));
 
 /* ---------- Остальные данные ---------- */
 const CT=window.CONTENT||{},pick=a=>(a&&(a[LI]||a[0]))||'';
@@ -128,8 +114,9 @@ kontakty:()=>page('Контакты','Один номер для всех офи
 let rows=[],cur,flt={s:200,g:5};
 const tbl=(t,head,data)=>data.length?`<h3>${t}</h3><div class="tbl"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}<th></th></tr></thead><tbody>${data.map(([n,...c])=>{rows.push(n);return`<tr><td>${n}</td>${c.map(v=>`<td>${v}</td>`).join('')}<td><button data-add="${rows.length-1}">В заявку</button></td></tr>`}).join('')}</tbody></table></div>`:'';
 function tables(p){rows=[];
- if(p.tr)return`<div class="chips">${Object.keys(LT).map(k=>`<button data-sec="${k}" aria-pressed="${k==flt.s}">Сечение ${k} мм</button>`).join('')}</div>`+p.tr.map(([n,o,t])=>tbl(t,['Марка','Код КазНИИСА','Сечение, мм','Ширина верх/низ, мм','Высота, мм'],trayRows(n,o,flt.s))).join('');
- return(p.gr?`<div class="chips">${[3,4,5].map(k=>`<button data-gr="${k}" aria-pressed="${k==flt.g}">${k} группа</button>`).join('')}</div>`:'')+tbl('Рабочая длина 2500 мм, бетон М400',['Марка','Код КазНИИСА','Внутренний Ø, мм','Внешний Ø, мм','Стенка, мм','Объём, м³','Вес, т'],pipeRows(p,flt.g))+(p.co?`<p class="text">Глубже 10 метров цену трубы 5 группы умножают на коэффициент: 12 м — 1,07; 14 м — 1,14; 16 м — 1,21. <a href="proekt.html">Рассчитать цену с коэффициентом</a></p>`:'')}
+ const sec=!!p.tr,key=sec?flt.s:p.gr?flt.g:'',all=TB[p.id]||[],keys=[...new Set(all.map(t=>t.k))].filter(Boolean);
+ return(keys.length?`<div class="chips">${keys.map(k=>`<button data-${sec?'sec':'gr'}="${k}" aria-pressed="${k==key}">${sec?`Сечение ${k} мм`:`${k} группа`}</button>`).join('')}</div>`:'')
+  +all.filter(t=>!t.k||t.k==key).map(t=>tbl(esc(t.t),t.head.map(esc),t.rows.map(r=>r.map(esc)))).join('')+(p.co?`<p class="text">Глубже 10 метров цену трубы 5 группы умножают на коэффициент: 12 м — 1,07; 14 м — 1,14; 16 м — 1,21. <a href="proekt.html">Рассчитать цену с коэффициентом</a></p>`:'')}
 const product=p=>`<section class="page"><div class="w"><p class="crumb"><a href="katalog.html">Каталог</a> / ${FAM.find(f=>f.id===p.g).n}</p><div class="prod"><div><h1 style="font-size:clamp(30px,3.6vw,46px)">${p.f}</h1><p>${p.d}</p><div class="row" style="margin-top:26px"><button class="btn" data-item="${p.f}">Добавить в заявку</button>${p.tr||p.gr||p.sz?'<button class="btn alt" data-go="sizes">Размеры и коды</button>':''}</div></div><div><div class="stage"><img id="big" src="${p.img[0]}" alt="${p.f}"></div><div class="thumbs">${p.img.map((s,i)=>`<button data-pic="${s}" aria-pressed="${!i}" aria-label="Фото ${i+1}">${im(s)}</button>`).join('')}</div></div></div></div></section>
 ${sec('',`<div class="pair"><div><h2 style="margin-bottom:18px">Характеристики</h2><dl class="props">${p.c.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div><div><h2 style="margin-bottom:18px">Где применяют</h2><ul class="uses">${p.u.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`)}
 ${p.id==='lvb'||p.id==='lvbu'?sec('Видео о водоотводных лотках',video()):''}

@@ -11,19 +11,32 @@
 <header><b>САПА СУ · админка</b><a href="index.html" target="_blank">Открыть сайт</a></header>
 <main>
 <section class="card" id="login">
-<h2>Вход для сохранения</h2>
-<p>Смотреть и править можно сразу. Чтобы изменения попали на сайт, вставьте ключ GitHub (fine-grained token) с доступом только к репозиторию <code id="repo"></code> и правом «Contents: Read and write».</p>
+<h2>Вход</h2>
+<p>Смотреть и править можно сразу. Войдите, чтобы изменения попали на сайт.</p>
+<div id="bypass" hidden><div class="row"><input id="pass" type="password" autocomplete="current-password" placeholder="Пароль"><button id="enter">Войти</button></div></div>
+<details id="bykey"><summary>Войти по ключу GitHub</summary>
+<p>Нужен fine-grained token с доступом только к репозиторию <code id="repo"></code> и правом «Contents: Read and write».</p>
 <div class="row"><input id="token" type="password" autocomplete="off" placeholder="Ключ github_pat_…"><button id="connect">Войти</button></div>
+</details>
 <label class="check"><input type="checkbox" id="remember"> Запомнить на этом устройстве</label>
 <p id="who" role="status"></p>
+</section>
+<section class="card" id="setpass" hidden>
+<details><summary>Задать или сменить пароль для входа</summary>
+<p>Ключ GitHub зашифруется паролем и сохранится на сайте. Зашифрованный файл виден всем, поэтому берите длинный пароль из случайных слов, от 12 символов. Если ключ истечёт или пароль узнают посторонние, отзовите ключ на GitHub и задайте всё заново.</p>
+<label>Новый пароль<input id="new1" type="password" autocomplete="new-password"></label>
+<label>Ещё раз<input id="new2" type="password" autocomplete="new-password"></label>
+<div class="tools"><button id="makepass">Сохранить пароль</button></div>
+<p id="passinfo" role="status"></p>
+</details>
 </section>
 <nav id="tabs"></nav>
 <div id="view"></div>
 </main>
 <div class="savebar"><span id="status" role="status">Изменений нет</span><button class="ghost" id="download">Скачать файл</button><button id="save">Сохранить на сайт</button></div>
 <script>document.write('<script src="content.js?t='+Date.now()+'"><\/script>')</script>
-<script src="i18n.js?v=14"></script>
-<script src="groups.js?v=14"></script>
-<script src="admin.js?v=14"></script>
+<script src="i18n.js?v=15"></script>
+<script src="groups.js?v=15"></script>
+<script src="admin.js?v=15"></script>
 </body>
 </html>

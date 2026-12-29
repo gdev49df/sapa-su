@@ -19,12 +19,12 @@ if(big&&on){const box=document.createElement('span');box.className='hatbox';big.
 /* ---------- снег ---------- */
 let W=0,H=0,flakes=[],last=0,frame=0,raf=0;
 const flake=(y)=>({x:Math.random()*W,y:y??-8,r:1.2+Math.random()*2,v:28+Math.random()*42,p:Math.random()*7});
-function resize(){const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+function resize(){const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=cv.clientHeight||innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
  flakes=Array.from({length:Math.min(120,Math.round(W/4.5))},()=>flake(Math.random()*H))}
 function draw(t){
  raf=requestAnimationFrame(draw);
  const dt=Math.min(.05,(t-last)/1000||0);last=t;
- if(innerWidth!==W||Math.abs(innerHeight-H)>120){resize();place()}
+ if(innerWidth!==W||Math.abs((cv.clientHeight||innerHeight)-H)>2){resize();place()}
  ctx.clearRect(0,0,W,H);
  if(root.classList.contains('lock'))return;
  if(frame++%20===0)place();

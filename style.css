@@ -214,7 +214,7 @@ footer a{display:block;color:#c3ccd6;text-decoration:none;padding:4px 0}footer a
  .mfoot a{display:block;color:#fff;text-decoration:none}
  .mfoot .num{font:600 24px Geologica,sans-serif;margin:2px 0 14px}
  .mfoot a+a:last-child{text-align:center;background:#178a50;border-radius:999px;padding:13px;font-weight:600}
- .lock,.lock body{overflow:hidden}.lock #cartBtn{display:none}
+ .lock{overflow:hidden}.lock #app,.lock footer{touch-action:none}.lock nav{overscroll-behavior:contain}.lock #cartBtn{display:none}
 }
 @media(max-width:860px){
  .w{padding:0 18px}.sec,.plant{padding:56px 0}
@@ -238,7 +238,7 @@ footer a{display:block;color:#c3ccd6;text-decoration:none;padding:4px 0}footer a
 
 /* отделка */
 h2{letter-spacing:-.025em}
-.top{background:#fffffff2;backdrop-filter:blur(10px)}
+.top{background:#fff}
 .top .w{min-height:78px}
 .btn{padding:14px 26px;transition:background .2s,transform .2s,color .2s}
 .btn:hover{transform:translateY(-1px)}
@@ -356,9 +356,12 @@ html{touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .top .hat{position:absolute;z-index:2;height:auto}
 .hatbox{position:relative;display:block}
 .hatbox .hat{position:absolute;left:-16.5%;top:0;margin-top:-21%;width:46%!important;animation:none!important;opacity:1!important}
-#snow{position:fixed;left:0;top:0;width:100%;height:100%;z-index:19;pointer-events:none;display:none}
+#snow{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:19;pointer-events:none;display:none}
 html.ny .hat,html.ny #snow{display:block}
 .ny-btn{flex:none;display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--mute);cursor:pointer}
 .ny-btn[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .ny-btn svg{width:20px;height:20px}
 @media(max-width:360px){.ny-btn{width:32px;height:32px}.top .w{gap:5px}.top .lang button{padding:6px 5px}}
+/* Safari: меню сплошное и продолжается вверх под часы, чтобы текст страницы там не просвечивал */
+html{background:var(--bg);color-scheme:light}
+.top.small::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:140px;background:#fff;pointer-events:none}

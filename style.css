@@ -357,3 +357,6 @@ html{background:var(--bg);color-scheme:light}
 /* на телефонах блоки проявляются без сдвига, иначе страница кажется дёрганой */
 @media(hover:none){.rv.in{animation-name:fade;animation-duration:.4s;animation-delay:0ms}}
 @keyframes fade{from{opacity:0}}
+/* фото в карточках одной высоты: картинка не растягивает свою рамку */
+.cat .ph{overflow:hidden}
+.good .ph{grid-template:minmax(0,1fr)/minmax(0,1fr)}

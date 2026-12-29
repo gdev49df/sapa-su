@@ -5,10 +5,6 @@ const DICT={
 "Талқылауға арналған жаңа сайт тұжырымдамасы. Компанияның қазіргі сайты: sapa-su.kz",
 "A new website concept for discussion. The company's current website: sapa-su.kz"
 ],
-"Новогоднее оформление": [
-"Жаңажылдық безендіру",
-"New Year decorations"
-],
 "Меню": [
 "Мәзір",
 "Menu"

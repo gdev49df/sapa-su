@@ -8,10 +8,10 @@ const ctx=cv.getContext('2d'),probe=document.createElement('canvas'),pc=probe.ge
 
 /* ---------- шапка ---------- */
 const logo=document.getElementById('logo'),bar=document.querySelector('.top .w');
-const hat=()=>{const i=new Image();i.src='img/shapka.svg';i.alt='';i.className='hat';return i};
+const hat=()=>{const i=new Image();i.src='img/shapka.svg?v=22';i.alt='';i.className='hat';return i};
 const topHat=hat();bar.append(topHat);
 const place=()=>{const a=logo.getBoundingClientRect(),b=bar.getBoundingClientRect();if(!a.width)return;
- const w=a.height*.95;Object.assign(topHat.style,{width:w+'px',left:a.left-b.left-w*.28+'px',top:a.top-b.top-w*.5+'px'})};
+ const w=a.width*.46;Object.assign(topHat.style,{width:w+'px',left:a.left-b.left-w*.36+'px',top:a.top-b.top-w*.46+'px'})};
 logo.addEventListener('load',place);addEventListener('resize',place);place();
 const loader=document.getElementById('loader'),big=loader&&loader.querySelector('img');
 if(big&&on){const box=document.createElement('span');box.className='hatbox';big.replaceWith(box);box.append(big,hat())}

@@ -191,5 +191,5 @@ addEventListener('hashchange',route);
 if(location.pathname.endsWith('.html'))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);
 route();save();startI18n();
 // экран загрузки: держим не меньше 0,6 с, чтобы не мигал
-const loaded=()=>setTimeout(()=>$('#loader')?.classList.add('done'),Math.max(0,600-performance.now()));
+const loaded=()=>setTimeout(()=>{const l=$('#loader');if(!l)return;const bar=l.querySelector('b');bar.classList.add('full');setTimeout(()=>l.classList.add('done'),250)},Math.max(0,600-performance.now()));
 document.readyState==='complete'?loaded():addEventListener('load',loaded);

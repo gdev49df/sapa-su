@@ -169,15 +169,16 @@ const hh=()=>document.documentElement.style.setProperty('--hh',Math.round($('.to
 function menu(open){const n=$('#nav'),b=$('#burger');
  if(open){hh();n.scrollTop=0}
  n.classList.toggle('open',open);b.setAttribute('aria-expanded',open);b.querySelector('span').textContent=open?'Закрыть':'Меню';
- document.documentElement.classList.toggle('lock',open)}
+ document.documentElement.classList.toggle('lock',open);
+ ['touchmove','wheel'].forEach(t=>open?document.addEventListener(t,hold,{passive:false}):document.removeEventListener(t,hold,{passive:false}))}
 const opened=()=>$('#nav').classList.contains('open');
 // при переходе на другую страницу меню не закрываем, чтобы старая страница не мелькала
 $('#nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.pathname===location.pathname)menu(false)});
 addEventListener('pageshow',e=>{if(e.persisted)menu(false)});
 ['resize','scroll'].forEach(t=>addEventListener(t,()=>{if(opened())hh()},{passive:true}));
 // страница под открытым меню не листается; само меню листается, если не помещается
-['touchmove','wheel'].forEach(t=>document.addEventListener(t,e=>{if(!opened())return;const n=$('#nav');
- if(!n.contains(e.target)||n.scrollHeight<=n.clientHeight)e.preventDefault()},{passive:false}));
+// слушатели висят только пока меню открыто: постоянные делают листание на телефоне дёрганым
+const hold=e=>{const n=$('#nav');if(!n.contains(e.target)||n.scrollHeight<=n.clientHeight)e.preventDefault()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('#burger').focus()}});
 matchMedia('(min-width:1101px)').addEventListener('change',()=>menu(false));
 const onScroll=()=>{const top=$('.top'),max=document.documentElement.scrollHeight-innerHeight;
@@ -194,7 +195,6 @@ function animate(){onScroll();if(calm()||!window.IntersectionObserver)return;io?
  document.querySelectorAll('.stats dt').forEach(count)}
 // iPhone игнорирует user-scalable=no, поэтому жест двумя пальцами гасим сами
 ['gesturestart','gesturechange'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
-document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 addEventListener('hashchange',route);
 if(location.pathname.endsWith('.html'))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);
 route();save();startI18n();

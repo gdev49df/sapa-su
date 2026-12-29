@@ -1,5 +1,6 @@
 /* Переводы: "русский текст": ["қазақша","english"] */
 const DICT={
+"Видео о водоотводных лотках":["Су бұру науалары туралы бейне","Video about drainage channels"],
 "Концепт нового сайта для обсуждения. Действующий сайт компании: sapa-su.kz": [
 "Талқылауға арналған жаңа сайт тұжырымдамасы. Компанияның қазіргі сайты: sapa-su.kz",
 "A new website concept for discussion. The company's current website: sapa-su.kz"
